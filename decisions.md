@@ -267,3 +267,20 @@
 - La ejecución completa del notebook terminó con un `KeyError` de limpieza de la carpeta temporal de joblib en Windows; los resultados salieron completos.
 
 **Conclusión:** con las variables actuales, ordenar mejor que las splines no depende de la complejidad del modelo: los árboles regularizados empatan o quedan apenas por debajo, y los profundos memorizan. La decisión del negocio sobre el boosting a cambio de la explicación por variable (DEC-013) deja de tener una ganancia medida en CV que la justifique; queda pendiente aclarar la discrepancia con la validación externa.
+
+
+## DEC-016: La tasa viaja en porcentaje y la API traduce el plazo al formato del entrenamiento
+
+**Área:** despliegue | **Fase:** contrato de la API / dashboard | **Fecha:** 2026-12-31 | **Estado:** Vigente
+
+**Decisión:** `tipo_interes` es un porcentaje anual (15 significa 15%) en el dashboard, los payloads y la API, que solo acepta valores entre 5 y 31. `num_cuotas` se acepta con o sin espacio inicial y `scoring_df` lo convierte a la forma del entrenamiento (`" 36 months"`, `" 60 months"`). Las categorías (`rating`, `vivienda`, `finalidad`, `ingresos_verificados`, `antigüedad_empleo`) se validan contra los valores de los datos y los números no pueden ser negativos. Fuera de eso, la API responde 422. `02_produccion_scoring.py` usa el mismo `scoring_df` que la API.
+
+**Por qué:** el dashboard enviaba 0,15 y el modelo lo leía como una tasa casi nula. También enviaba `"60 months"` sin el espacio que traen los datos: el encoder no lo reconocía y lo puntuaba como 36 meses, sin error. Con el artefacto 2.1.0, el préstamo de ejemplo daba 2,9% de pérdida esperada en los dos plazos. Con el formato correcto da 11,3% a 36 meses y 18,7% a 60.
+
+**Alternativa descartada:** dividir o multiplicar la tasa dentro de la API cuando parece una fracción. Adivinar la unidad esconde el error del cliente; rechazarla lo muestra.
+
+**Consecuencias:** cambio incompatible. La API y el dashboard se publican juntos: el dashboard anterior recibe 422. Actualiza DEC-003: el cliente sigue sin transformar valores, pero la unidad de la tasa queda definida en el contrato.
+
+**Verificación:** `07_despliegue/api/tests/test_contrato.py` puntúa con el artefacto real los valores por defecto del dashboard y comprueba que el plazo y la tasa cambian el resultado.
+
+**Conclusión:** un encoder que ignora categorías desconocidas necesita una validación antes. Todo contrato se prueba de punta a punta con el modelo real, no solo con respuestas simuladas.

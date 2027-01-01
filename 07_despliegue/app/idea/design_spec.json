@@ -22,7 +22,7 @@
   "visible_fields": {
     "principal": {"widget": "slider", "min": 1000, "max": 40000, "step": 500, "default": 10000, "label": "Principal (importe del préstamo)", "format": "%d", "help": "Monto solicitado por el cliente."},
     "num_cuotas": {"widget": "radio", "options": ["36 months", "60 months"], "default": "36 months", "label": "Plazo", "help": "Cantidad de cuotas del préstamo."},
-    "tipo_interes": {"widget": "slider", "min": 0.05, "max": 0.35, "step": 0.01, "default": 0.15, "label": "Tipo de interés", "format": "%.2f", "help": "Tasa en el formato que espera la API (ej. 0.15 equivale a 15%)."},
+    "tipo_interes": {"widget": "slider", "min": 5.0, "max": 31.0, "step": 0.5, "default": 15.0, "label": "Tipo de interés anual (%)", "format": "%.1f%%", "help": "Tasa anual en porcentaje. El modelo se entrenó con tasas de 5% a 31%."},
     "imp_cuota": {"widget": "slider", "min": 50, "max": 2000, "step": 10, "default": 350, "label": "Importe de la cuota", "format": "%d"},
     "ingresos": {"widget": "slider", "min": 5000, "max": 300000, "step": 1000, "default": 50000, "label": "Ingresos anuales", "format": "%d"},
     "dti": {"widget": "slider", "min": 0.0, "max": 40.0, "step": 0.5, "default": 15.0, "label": "DTI (deuda sobre ingresos)", "format": "%.1f", "help": "Relación entre deuda y ingresos, en porcentaje."},

@@ -1,0 +1,22 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r 07_despliegue/api/requirements.txt -r 07_despliegue/app/requirements.txt
+      - name: API con el modelo real
+        run: python -m unittest discover -s 07_despliegue/api/tests -v
+      - name: Dashboard
+        run: python -m unittest discover -s 07_despliegue/app/tests -v

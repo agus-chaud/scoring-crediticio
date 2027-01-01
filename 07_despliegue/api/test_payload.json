@@ -11,7 +11,7 @@
     "num_lineas_credito": 12,
     "porc_uso_revolving": 40.0,
     "principal": 10000,
-    "tipo_interes": 0.15,
+    "tipo_interes": 15.0,
     "imp_cuota": 350,
     "num_derogatorios": 0,
     "sector_empleo": "administrativo"

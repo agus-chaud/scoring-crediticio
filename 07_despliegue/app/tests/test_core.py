@@ -28,7 +28,7 @@ def spec() -> dict[str, object]:
 
 
 def record() -> dict[str, object]:
-    return {"ingresos_verificados": "Source Verified", "vivienda": "RENT", "finalidad": "debt_consolidation", "num_cuotas": "36 months", "antigüedad_empleo": "5 years", "rating": "B", "ingresos": 50000, "dti": 15.0, "num_lineas_credito": 12, "porc_uso_revolving": 40.0, "principal": 10000, "tipo_interes": 0.15, "imp_cuota": 350, "num_derogatorios": 0, "sector_empleo": "administrativo"}
+    return {"ingresos_verificados": "Source Verified", "vivienda": "RENT", "finalidad": "debt_consolidation", "num_cuotas": "36 months", "antigüedad_empleo": "5 years", "rating": "B", "ingresos": 50000, "dti": 15.0, "num_lineas_credito": 12, "porc_uso_revolving": 40.0, "principal": 10000, "tipo_interes": 15.0, "imp_cuota": 350, "num_derogatorios": 0, "sector_empleo": "administrativo"}
 
 
 class CoreTests(unittest.TestCase):
@@ -36,7 +36,7 @@ class CoreTests(unittest.TestCase):
         raw = record()
         payload = build_payload(raw)
         self.assertEqual(payload["num_cuotas"], "36 months")
-        self.assertEqual(payload["tipo_interes"], 0.15)
+        self.assertEqual(payload["tipo_interes"], 15.0)
 
     def test_metrics_require_exact_canonical_fields(self) -> None:
         result = parse_score_response([{"score_pd": 0.1, "score_ead": 0.2, "score_lgd": 0.3, "perdida_esperada_relativa": 0.05}])
@@ -74,7 +74,7 @@ class CoreTests(unittest.TestCase):
             {"principal", "num_cuotas", "tipo_interes", "imp_cuota", "ingresos", "dti", "porc_uso_revolving", "rating", "sector_empleo"},
         )
         self.assertEqual(len(design["hidden_fields"]), 6)
-        visible = {"principal": 22000, "num_cuotas": "60 months", "tipo_interes": 0.21, "imp_cuota": 500,
+        visible = {"principal": 22000, "num_cuotas": "60 months", "tipo_interes": 21.0, "imp_cuota": 500,
                    "ingresos": 90000, "dti": 12.5, "porc_uso_revolving": 30, "rating": "C", "sector_empleo": "salud"}
         payload = build_payload(compose_payload_values(visible, design["hidden_fields"]))
         for field, value in visible.items():
