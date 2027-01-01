@@ -33,7 +33,7 @@ The UI defaults to `http://127.0.0.1:8000`. Set `API_BASE_URL` for a deployed AP
 
 ## Important limitations
 
-The `≤ 0.05` classification is a configurable demonstrative threshold on relative expected loss. It is uncalibrated and must not be interpreted as an approval, offer, pricing recommendation, financial advice, or production policy. The client intentionally does not normalize `tipo_interes` or `num_cuotas`; it visibly warns when their raw convention can drift from training conventions.
+The `≤ 0.05` classification is a configurable demonstrative threshold on relative expected loss. It is uncalibrated and must not be interpreted as an approval, offer, pricing recommendation, financial advice, or production policy. `tipo_interes` is an annual percentage (15 means 15%), as in training. The client still sends raw values; the API rejects values outside the contract with 422 and converts `num_cuotas` to the training spelling (DEC-016).
 
 The explainer cannot recommend approval or rejection because the project has no authoritative net margin, default-cost, funding, operating, collection, capital or risk-appetite inputs. It explains that limit rather than inventing a threshold. A future break-even calculation must obtain those values from a reviewed business source.
 
